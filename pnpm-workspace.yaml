@@ -1,6 +1,12 @@
 packages:
   - 'demo'
 
+# vite-plus is pinned to an exact 1.9.0 in package.json: 1.10.0 crashes the
+# TypeScript 6.0.3 checker that vue-tsc drives in this repo with
+# "Debug Failure. False expression: parameter should have errors when
+# reporting errors". Remove the pin once a later vite-plus passes
+# `pnpm run typecheck` here. https://github.com/voidzero-dev/vite-plus/releases
+
 # Nuxt 4.5+ runs on unhead v3. Keep one copy on the release that fixed the
 # Cloudflare preset build break (nuxt/nuxt#35670).
 overrides:
@@ -15,5 +21,5 @@ allowBuilds:
   workerd: true
 
 minimumReleaseAgeExclude:
-  - '@voidzero-dev/vite-plus-core@1.4.0'
-  - vite-plus@1.4.0
+  - '@voidzero-dev/vite-plus-core@1.9.0'
+  - vite-plus@1.9.0
